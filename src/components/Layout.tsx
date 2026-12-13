@@ -747,11 +747,11 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      {/* Quiet, centered footer */}
+      {/* Footer: centered & horizontal links on mobile, original 3-column grid on desktop */}
       <footer className="border-t border-black/10 bg-[#F4F4F4] text-[#111111]">
-        <div className="max-w-[1440px] mx-auto px-6 pt-8 pb-6 flex flex-col items-center text-center gap-6 text-sm">
+        <div className="max-w-[1440px] mx-auto px-6 pt-8 pb-6 md:py-10 flex flex-col items-center text-center gap-6 md:grid md:grid-cols-3 md:gap-8 md:items-start md:text-left text-sm">
           {/* Brand & Contact */}
-          <div className="space-y-2 max-w-2xl">
+          <div className="space-y-2 max-w-2xl md:max-w-none">
             <p className="font-display text-lg font-bold">{siteSettings.brandName}</p>
             <p className="text-xs text-[#8A8A8A] leading-relaxed">
               {siteSettings.legalNotice}
@@ -761,12 +761,12 @@ export function Layout({ children }: { children: ReactNode }) {
             </p>
           </div>
 
-          {/* Horizontal Centered Platform Navigation Links */}
-          <div className="w-full max-w-4xl space-y-2.5 text-xs">
+          {/* Platform Navigation Links (horizontal centered on mobile, vertical column on desktop) */}
+          <div className="w-full max-w-4xl md:max-w-none space-y-2.5 md:space-y-2 text-xs">
             <p className="font-semibold text-[#111111]">{t('footer.platform')}</p>
             <nav
               aria-label={t('footer.platform')}
-              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5"
+              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 md:flex-col md:items-start md:justify-start md:gap-1.5"
             >
               <Link to="/" className="inline-flex items-center gap-1.5 text-[#8A8A8A] hover:text-[#111111] whitespace-nowrap">
                 <Home className="w-3.5 h-3.5 shrink-0" />
@@ -781,11 +781,11 @@ export function Layout({ children }: { children: ReactNode }) {
             </nav>
           </div>
 
-          {/* Governance, Language/Currency & Horizontal Centered Legal Links */}
-          <div className="w-full max-w-4xl space-y-3 text-xs flex flex-col items-center">
+          {/* Governance, Language/Currency & Legal Links */}
+          <div className="w-full max-w-4xl md:max-w-none space-y-3 md:space-y-2 text-xs flex flex-col items-center md:items-start">
             <p className="font-semibold text-[#111111]">{t('footer.governance')}</p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <div className="w-60">
+            <div className="flex flex-wrap items-center justify-center gap-3 md:flex-col md:items-start md:gap-2 md:w-full">
+              <div className="w-60 md:w-full md:max-w-xs">
                 <label htmlFor="footer-lang-select" className="sr-only">
                   Langues par continent (3 par continent)
                 </label>
@@ -806,7 +806,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   ))}
                 </select>
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-1.5">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5">
                 {SUPPORTED_CURRENCIES.map((c) => (
                   <button
                     key={c}
@@ -824,19 +824,19 @@ export function Layout({ children }: { children: ReactNode }) {
               </div>
             </div>
             {isAutoLocale ? (
-              <p className="text-[11px] text-[#8A8A8A]">{t('footer.auto_detected')} ({language.toUpperCase()} · {currency})</p>
+              <p className="text-[11px] text-[#8A8A8A] md:text-left">{t('footer.auto_detected')} ({language.toUpperCase()} · {currency})</p>
             ) : (
               <button
                 type="button"
                 onClick={resetToAutoLocale}
-                className="text-center text-[11px] text-[#8A8A8A] hover:text-[#111111] underline"
+                className="text-center md:text-left text-[11px] text-[#8A8A8A] hover:text-[#111111] underline"
               >
                 {t('footer.reset_auto')}
               </button>
             )}
             <nav
               aria-label={t('footer.governance')}
-              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 pt-1"
+              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 pt-1 md:flex-col md:items-start md:justify-start md:gap-1.5"
             >
               <Link to="/mentions-legales" className="text-[#8A8A8A] hover:text-[#111111] whitespace-nowrap">
                 {t('footer.legal')}
@@ -857,7 +857,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </nav>
           </div>
         </div>
-        <div className="max-w-[1440px] mx-auto px-6 py-3 border-t border-black/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-xs text-[#8A8A8A] text-center">
+        <div className="max-w-[1440px] mx-auto px-6 py-3 border-t border-black/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-center md:justify-between md:text-left text-xs text-[#8A8A8A]">
           <span>© 2026 {siteSettings.brandName} · États-Unis &amp; France</span>
           <span className="inline-flex items-center gap-1.5 font-medium text-[#111111]">
             <Lock className="w-3.5 h-3.5 text-[#16A34A]" />
