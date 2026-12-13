@@ -1,0 +1,6 @@
+{
+  "name": "VoltAxis Mobility & Capital",
+  "description": "Plateforme internationale indépendante spécialisée dans l'écosystème Tesla en France : configurateur automobile, boutique d'accessoires compatibles, plans d'acquisition progressive et investissement boursier TSLA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
