@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { AccessoryItem } from '../../shared/types';
 import { AgentChatButton } from '../components/AgentChatButton';
+import { SmartHorizontalRail } from '../components/SmartHorizontalRail';
 import { VehicleImage } from '../components/VehicleImage';
 import { usePlatform } from '../context/PlatformContext';
 import { convertEurCents, formatMoneyCents } from '../utils/format';
@@ -292,11 +293,15 @@ export function ChargingPage() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <SmartHorizontalRail
+            itemCount={chargingProducts.length}
+            desktopGridClassName="md:grid-cols-2 lg:grid-cols-3 md:gap-6"
+            ariaLabel="Bornes murales et câbles"
+          >
             {chargingProducts.map((acc) => (
               <article
                 key={acc.id}
-                className="border border-black/10 rounded-lg bg-white overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow"
+                className="w-[84vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none border border-black/10 rounded-lg bg-white overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow"
               >
                 <div>
                   <div className="aspect-[4/3] bg-[#F8F8F8] p-4 flex items-center justify-center overflow-hidden">
@@ -343,7 +348,7 @@ export function ChargingPage() {
                 </div>
               </article>
             ))}
-          </div>
+          </SmartHorizontalRail>
         )}
       </section>
 
@@ -368,11 +373,15 @@ export function ChargingPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          <SmartHorizontalRail
+            itemCount={energyProducts.length}
+            desktopGridClassName="lg:grid-cols-2 md:gap-8"
+            ariaLabel="Powerwall 3 & Megapack"
+          >
             {energyProducts.map((item) => (
               <article
                 key={item.id}
-                className="bg-white border border-black/10 rounded-lg overflow-hidden flex flex-col justify-between"
+                className="w-[86vw] max-w-[360px] shrink-0 snap-start md:w-auto md:max-w-none bg-white border border-black/10 rounded-lg overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   <div className="aspect-[16/9] bg-[#111111] overflow-hidden">
@@ -423,7 +432,7 @@ export function ChargingPage() {
                 </div>
               </article>
             ))}
-          </div>
+          </SmartHorizontalRail>
         </div>
       </section>
 

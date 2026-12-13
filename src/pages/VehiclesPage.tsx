@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Scale } from 'lucide-react';
 import type { VehicleModel } from '../../shared/types';
 import { AgentChatButton } from '../components/AgentChatButton';
+import { SmartHorizontalRail } from '../components/SmartHorizontalRail';
 import { VehicleImage } from '../components/VehicleImage';
 import { usePlatform } from '../context/PlatformContext';
 import { convertEurCents, formatCommercialStatus, formatMoneyCents } from '../utils/format';
@@ -91,7 +92,12 @@ export function VehiclesPage() {
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
+        <SmartHorizontalRail
+          itemCount={filtered.length}
+          desktopGridClassName="md:grid-cols-2 lg:grid-cols-3 md:gap-8"
+          className="mt-10"
+          ariaLabel={t('vehicles.title')}
+        >
           {filtered.map((v) => {
             const minPrice = v.variants[0]?.basePriceCents ?? 0;
             const maxRange = Math.max(...v.variants.map((vr) => vr.wltpRangeKm));
@@ -104,7 +110,7 @@ export function VehiclesPage() {
             return (
               <article
                 key={v.id}
-                className="border border-black/10 rounded-lg overflow-hidden bg-white flex flex-col justify-between"
+                className="w-[84vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none border border-black/10 rounded-lg overflow-hidden bg-white flex flex-col justify-between"
               >
                 <div>
                   <div className="relative bg-[#F4F4F4]">
@@ -206,7 +212,7 @@ export function VehiclesPage() {
               </article>
             );
           })}
-        </div>
+        </SmartHorizontalRail>
       )}
     </div>
   );

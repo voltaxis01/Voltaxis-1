@@ -747,12 +747,13 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      {/* Quiet, grounded footer */}
+      {/* Quiet, centered footer */}
       <footer className="border-t border-black/10 bg-[#F4F4F4] text-[#111111]">
-        <div className="max-w-[1440px] mx-auto px-6 pt-7 pb-5 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
-          <div className="md:col-span-2 space-y-3">
+        <div className="max-w-[1440px] mx-auto px-6 pt-8 pb-6 flex flex-col items-center text-center gap-6 text-sm">
+          {/* Brand & Contact */}
+          <div className="space-y-2 max-w-2xl">
             <p className="font-display text-lg font-bold">{siteSettings.brandName}</p>
-            <p className="text-xs text-[#8A8A8A] leading-relaxed max-w-xl">
+            <p className="text-xs text-[#8A8A8A] leading-relaxed">
               {siteSettings.legalNotice}
             </p>
             <p className="text-xs text-[#111111]/75 font-mono">
@@ -760,58 +761,67 @@ export function Layout({ children }: { children: ReactNode }) {
             </p>
           </div>
 
-          <div className="space-y-2 text-xs">
+          {/* Horizontal Centered Platform Navigation Links */}
+          <div className="w-full max-w-4xl space-y-2.5 text-xs">
             <p className="font-semibold text-[#111111]">{t('footer.platform')}</p>
-            <Link to="/" className="flex items-center gap-1.5 text-[#8A8A8A] hover:text-[#111111]">
-              <Home className="w-3.5 h-3.5 shrink-0" />
-              <span>{t('nav.home')}</span>
-            </Link>
-            <Link to="/comparateur" className="block text-[#8A8A8A] hover:text-[#111111]">{t('footer.comparator')}</Link>
-            <Link to="/recharge" className="block text-[#8A8A8A] hover:text-[#111111]">{t('nav.charging')} &amp; Énergie</Link>
-            <Link to="/acquisition" className="block text-[#8A8A8A] hover:text-[#111111]">{t('footer.acquisition')}</Link>
-            <Link to="/investissement" className="block text-[#8A8A8A] hover:text-[#111111]">{t('footer.investment')}</Link>
-            <Link to="/actualites" className="block text-[#8A8A8A] hover:text-[#111111]">{t('footer.news')}</Link>
-            <Link to="/assistance" className="block text-[#8A8A8A] hover:text-[#111111]">{t('footer.support')}</Link>
+            <nav
+              aria-label={t('footer.platform')}
+              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5"
+            >
+              <Link to="/" className="inline-flex items-center gap-1.5 text-[#8A8A8A] hover:text-[#111111] whitespace-nowrap">
+                <Home className="w-3.5 h-3.5 shrink-0" />
+                <span>{t('nav.home')}</span>
+              </Link>
+              <Link to="/comparateur" className="text-[#8A8A8A] hover:text-[#111111] whitespace-nowrap">{t('footer.comparator')}</Link>
+              <Link to="/recharge" className="text-[#8A8A8A] hover:text-[#111111] whitespace-nowrap">{t('nav.charging')} &amp; Énergie</Link>
+              <Link to="/acquisition" className="text-[#8A8A8A] hover:text-[#111111] whitespace-nowrap">{t('footer.acquisition')}</Link>
+              <Link to="/investissement" className="text-[#8A8A8A] hover:text-[#111111] whitespace-nowrap">{t('footer.investment')}</Link>
+              <Link to="/actualites" className="text-[#8A8A8A] hover:text-[#111111] whitespace-nowrap">{t('footer.news')}</Link>
+              <Link to="/assistance" className="text-[#8A8A8A] hover:text-[#111111] whitespace-nowrap">{t('footer.support')}</Link>
+            </nav>
           </div>
 
-          <div className="space-y-3 text-xs">
+          {/* Governance, Language/Currency & Horizontal Centered Legal Links */}
+          <div className="w-full max-w-4xl space-y-3 text-xs flex flex-col items-center">
             <p className="font-semibold text-[#111111]">{t('footer.governance')}</p>
-            <div>
-              <label htmlFor="footer-lang-select" className="sr-only">
-                Langues par continent (3 par continent)
-              </label>
-              <select
-                id="footer-lang-select"
-                value={language}
-                onChange={(e) => setLanguage(e.target.value as LanguageCode)}
-                className="w-full px-2.5 py-1.5 rounded border border-black/15 bg-white text-[#111111] text-[11px] font-medium focus:outline-none focus:border-black"
-              >
-                {CONTINENT_LANGUAGES.map((group) => (
-                  <optgroup key={group.continent} label={`${group.continent} (3)`}>
-                    {group.languages.map((l) => (
-                      <option key={l.code} value={l.code}>
-                        {l.short} · {l.label} — {l.region}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              {SUPPORTED_CURRENCIES.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => setCurrency(c)}
-                  className={`px-2 py-1 rounded border text-[11px] font-mono ${
-                    currency === c
-                      ? 'bg-[#111111] text-white border-[#111111]'
-                      : 'bg-white text-[#111111] border-black/15 hover:border-black/40'
-                  }`}
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="w-60">
+                <label htmlFor="footer-lang-select" className="sr-only">
+                  Langues par continent (3 par continent)
+                </label>
+                <select
+                  id="footer-lang-select"
+                  value={language}
+                  onChange={(e) => setLanguage(e.target.value as LanguageCode)}
+                  className="w-full px-2.5 py-1.5 rounded border border-black/15 bg-white text-[#111111] text-[11px] font-medium focus:outline-none focus:border-black"
                 >
-                  {c}
-                </button>
-              ))}
+                  {CONTINENT_LANGUAGES.map((group) => (
+                    <optgroup key={group.continent} label={`${group.continent} (3)`}>
+                      {group.languages.map((l) => (
+                        <option key={l.code} value={l.code}>
+                          {l.short} · {l.label} — {l.region}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-1.5">
+                {SUPPORTED_CURRENCIES.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setCurrency(c)}
+                    className={`px-2 py-1 rounded border text-[11px] font-mono ${
+                      currency === c
+                        ? 'bg-[#111111] text-white border-[#111111]'
+                        : 'bg-white text-[#111111] border-black/15 hover:border-black/40'
+                    }`}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
             </div>
             {isAutoLocale ? (
               <p className="text-[11px] text-[#8A8A8A]">{t('footer.auto_detected')} ({language.toUpperCase()} · {currency})</p>
@@ -819,30 +829,35 @@ export function Layout({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={resetToAutoLocale}
-                className="block text-left text-[11px] text-[#8A8A8A] hover:text-[#111111] underline"
+                className="text-center text-[11px] text-[#8A8A8A] hover:text-[#111111] underline"
               >
                 {t('footer.reset_auto')}
               </button>
             )}
-            <Link to="/mentions-legales" className="block text-[#8A8A8A] hover:text-[#111111]">
-              {t('footer.legal')}
-            </Link>
-            <Link to="/confidentialite" className="block text-[#8A8A8A] hover:text-[#111111]">
-              {t('footer.privacy')}
-            </Link>
-            <Link to="/mentions-legales#droits-rgpd" className="block text-[#8A8A8A] hover:text-[#111111]">
-              {t('footer.rights')}
-            </Link>
-            <button
-              type="button"
-              onClick={openConsentModal}
-              className="block text-left text-[#8A8A8A] hover:text-[#111111] underline"
+            <nav
+              aria-label={t('footer.governance')}
+              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 pt-1"
             >
-              {t('footer.cookies')}
-            </button>
+              <Link to="/mentions-legales" className="text-[#8A8A8A] hover:text-[#111111] whitespace-nowrap">
+                {t('footer.legal')}
+              </Link>
+              <Link to="/confidentialite" className="text-[#8A8A8A] hover:text-[#111111] whitespace-nowrap">
+                {t('footer.privacy')}
+              </Link>
+              <Link to="/mentions-legales#droits-rgpd" className="text-[#8A8A8A] hover:text-[#111111] whitespace-nowrap">
+                {t('footer.rights')}
+              </Link>
+              <button
+                type="button"
+                onClick={openConsentModal}
+                className="text-[#8A8A8A] hover:text-[#111111] underline whitespace-nowrap"
+              >
+                {t('footer.cookies')}
+              </button>
+            </nav>
           </div>
         </div>
-        <div className="max-w-[1440px] mx-auto px-6 py-2.5 border-t border-black/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#8A8A8A]">
+        <div className="max-w-[1440px] mx-auto px-6 py-3 border-t border-black/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-xs text-[#8A8A8A] text-center">
           <span>© 2026 {siteSettings.brandName} · États-Unis &amp; France</span>
           <span className="inline-flex items-center gap-1.5 font-medium text-[#111111]">
             <Lock className="w-3.5 h-3.5 text-[#16A34A]" />

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, TrendingUp, Wallet } from 'lucide-react';
 import type { VehicleModel } from '../../shared/types';
 import { AgentChatButton } from '../components/AgentChatButton';
+import { SmartHorizontalRail } from '../components/SmartHorizontalRail';
 import { VehicleImage } from '../components/VehicleImage';
 import { usePlatform } from '../context/PlatformContext';
 import { convertEurCents, formatCommercialStatus, formatMoneyCents } from '../utils/format';
@@ -265,34 +266,41 @@ export function HomePage() {
 
       {/* Key Operational Guarantees Strip */}
       <section className="border-b border-black/10 bg-[#F4F4F4]">
-        <div className="max-w-[1440px] mx-auto px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-[#111111] shrink-0 mt-0.5" />
-            <div>
-              <p className="font-semibold">{t('guarantee.1.title')}</p>
-              <p className="text-xs text-[#8A8A8A] mt-1">
-                {t('guarantee.1.desc')}
-              </p>
+        <div className="max-w-[1440px] mx-auto px-6 py-6 md:py-8 text-sm">
+          <SmartHorizontalRail
+            itemCount={3}
+            desktopGridClassName="md:grid-cols-3 md:gap-6"
+            autoPlayIntervalMs={3800}
+            ariaLabel="Garanties et suivi VoltAxis"
+          >
+            <div className="w-[82vw] max-w-[330px] shrink-0 snap-start bg-white/80 border border-black/10 rounded-lg p-4 md:bg-transparent md:border-0 md:rounded-none md:p-0 md:w-auto md:max-w-none flex items-start gap-3">
+              <ShieldCheck className="w-5 h-5 text-[#111111] shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold">{t('guarantee.1.title')}</p>
+                <p className="text-xs text-[#8A8A8A] mt-1">
+                  {t('guarantee.1.desc')}
+                </p>
+              </div>
             </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <Wallet className="w-5 h-5 text-[#111111] shrink-0 mt-0.5" />
-            <div>
-              <p className="font-semibold">{t('guarantee.2.title')}</p>
-              <p className="text-xs text-[#8A8A8A] mt-1">
-                {t('guarantee.2.desc')}
-              </p>
+            <div className="w-[82vw] max-w-[330px] shrink-0 snap-start bg-white/80 border border-black/10 rounded-lg p-4 md:bg-transparent md:border-0 md:rounded-none md:p-0 md:w-auto md:max-w-none flex items-start gap-3">
+              <Wallet className="w-5 h-5 text-[#111111] shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold">{t('guarantee.2.title')}</p>
+                <p className="text-xs text-[#8A8A8A] mt-1">
+                  {t('guarantee.2.desc')}
+                </p>
+              </div>
             </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <TrendingUp className="w-5 h-5 text-[#111111] shrink-0 mt-0.5" />
-            <div>
-              <p className="font-semibold">{t('guarantee.3.title')}</p>
-              <p className="text-xs text-[#8A8A8A] mt-1">
-                {t('guarantee.3.desc')}
-              </p>
+            <div className="w-[82vw] max-w-[330px] shrink-0 snap-start bg-white/80 border border-black/10 rounded-lg p-4 md:bg-transparent md:border-0 md:rounded-none md:p-0 md:w-auto md:max-w-none flex items-start gap-3">
+              <TrendingUp className="w-5 h-5 text-[#111111] shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold">{t('guarantee.3.title')}</p>
+                <p className="text-xs text-[#8A8A8A] mt-1">
+                  {t('guarantee.3.desc')}
+                </p>
+              </div>
             </div>
-          </div>
+          </SmartHorizontalRail>
         </div>
       </section>
 
@@ -318,7 +326,11 @@ export function HomePage() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <SmartHorizontalRail
+            itemCount={featuredVehicles.length}
+            desktopGridClassName="md:grid-cols-2 lg:grid-cols-3 md:gap-8"
+            ariaLabel={t('home.catalog_title')}
+          >
             {featuredVehicles.map((v) => {
               const entryVariant = v.variants[0];
               const priceCents = entryVariant?.basePriceCents ?? 0;
@@ -326,7 +338,7 @@ export function HomePage() {
               return (
                 <article
                   key={v.id}
-                  className="group border border-black/10 rounded-lg overflow-hidden bg-white hover:-translate-y-0.5 transition-transform duration-200 flex flex-col"
+                  className="w-[84vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none group border border-black/10 rounded-lg overflow-hidden bg-white hover:-translate-y-0.5 transition-transform duration-200 flex flex-col"
                 >
                   <Link to={`/vehicules/${v.slug}`} className="block aspect-[4/3] bg-[#F4F4F4] overflow-hidden">
                     <VehicleImage
@@ -365,7 +377,7 @@ export function HomePage() {
                 </article>
               );
             })}
-          </div>
+          </SmartHorizontalRail>
         )}
       </section>
 

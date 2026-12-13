@@ -1193,17 +1193,25 @@ export function AiDrawer() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setChatOpen(true)}
-        className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-4 py-3 bg-[#111111] text-white text-xs font-semibold rounded-md shadow-lg hover:bg-[#1C1C1C] transition-colors whitespace-nowrap"
-      >
-        <MessageSquare className="w-4 h-4 shrink-0" />
-        <span>{t('ai.trigger')}</span>
-      </button>
+      {!isChatOpen && (
+        <button
+          type="button"
+          onClick={() => setChatOpen(true)}
+          aria-label={t('ai.trigger')}
+          title={t('ai.trigger')}
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center gap-2 w-11 h-11 sm:w-auto sm:h-auto p-0 sm:px-4 sm:py-3 bg-[#111111]/92 sm:bg-[#111111] backdrop-blur-sm text-white text-xs font-semibold rounded-full sm:rounded-md border border-white/15 sm:border-transparent shadow-lg hover:bg-[#1C1C1C] transition-all whitespace-nowrap"
+        >
+          <MessageSquare className="w-4 h-4 shrink-0" />
+          <span className="hidden sm:inline">{t('ai.trigger')}</span>
+          <span
+            aria-hidden="true"
+            className="sm:hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#111111]"
+          />
+        </button>
+      )}
 
       {isChatOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-[94vw] max-w-md bg-white border border-black/15 rounded-lg shadow-2xl flex flex-col overflow-hidden h-[620px]">
+        <div className="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-6 sm:right-6 z-50 sm:w-[94vw] max-w-md bg-white border border-black/15 rounded-lg shadow-2xl flex flex-col overflow-hidden h-[80vh] max-h-[620px]">
           {/* Header with Dynamic Specialist Agent Persona */}
           <div className="bg-[#111111] text-white px-4 py-3 flex items-center justify-between gap-2">
             <div className="min-w-0">

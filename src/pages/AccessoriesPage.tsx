@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Lock, Maximize2, Package, Search, ShoppingBag, X } from 'lucide-react';
 import type { AccessoryItem } from '../../shared/types';
+import { SmartHorizontalRail } from '../components/SmartHorizontalRail';
 import { VehicleImage } from '../components/VehicleImage';
 import { usePlatform } from '../context/PlatformContext';
 import { convertEurCents, formatMoneyCents } from '../utils/format';
@@ -111,14 +112,21 @@ export function AccessoriesPage() {
       ) : accessories.length === 0 ? (
         <p className="py-12 text-center text-sm text-[#8A8A8A]">{t('accessories.empty')}</p>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <SmartHorizontalRail
+          itemCount={accessories.length}
+          desktopGridClassName="md:grid-cols-2 lg:grid-cols-3 md:gap-6"
+          ariaLabel={t('accessories.title')}
+        >
           {accessories.map((acc) => {
             const gallery = Array.from(new Set([acc.imageUrl, ...(acc.galleryUrls ?? [])].filter(Boolean) as string[]));
             const activeIdx = cardPhotoIdx[acc.id] ?? 0;
             const displayedUrl = gallery[activeIdx] ?? acc.imageUrl;
 
             return (
-              <article key={acc.id} className="border border-black/10 rounded-lg overflow-hidden bg-white flex flex-col justify-between">
+              <article
+                key={acc.id}
+                className="w-[84vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none border border-black/10 rounded-lg overflow-hidden bg-white flex flex-col justify-between"
+              >
                 <div>
                   {displayedUrl ? (
                     <div className="relative bg-[#F4F4F4]">
@@ -243,7 +251,7 @@ export function AccessoriesPage() {
               </article>
             );
           })}
-        </div>
+        </SmartHorizontalRail>
       )}
 
       {/* Lightbox Modal for Accessory Gallery */}

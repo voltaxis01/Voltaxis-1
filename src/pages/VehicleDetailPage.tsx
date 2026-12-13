@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { AccessoryItem, VehicleModel } from '../../shared/types';
 import { AgentChatButton } from '../components/AgentChatButton';
+import { SmartHorizontalRail } from '../components/SmartHorizontalRail';
 import { VehicleImage } from '../components/VehicleImage';
 import { usePlatform } from '../context/PlatformContext';
 import { convertEurCents, formatCommercialStatus, formatMoneyCents } from '../utils/format';
@@ -373,9 +374,16 @@ export function VehicleDetailPage() {
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <SmartHorizontalRail
+            itemCount={Math.min(accessories.length, 6)}
+            desktopGridClassName="md:grid-cols-3 md:gap-6"
+            ariaLabel={`Accessoires compatibles ${vehicle.modelName}`}
+          >
             {accessories.slice(0, 6).map((acc) => (
-              <div key={acc.id} className="border border-black/10 rounded-lg overflow-hidden bg-white flex flex-col justify-between">
+              <div
+                key={acc.id}
+                className="w-[84vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none border border-black/10 rounded-lg overflow-hidden bg-white flex flex-col justify-between"
+              >
                 <div>
                   {acc.imageUrl && (
                     <div className="aspect-[16/10] bg-[#F4F4F4] overflow-hidden">
@@ -403,7 +411,7 @@ export function VehicleDetailPage() {
                 </div>
               </div>
             ))}
-          </div>
+          </SmartHorizontalRail>
         </section>
       )}
     </div>
